@@ -1,0 +1,8 @@
+.*.sw[a-p]
+*.sw[a-p]
+*.un~
+.netrwhist
+doc/tags
+tags
+*~
+.vscode/

@@ -1,0 +1,67 @@
+*forcewrite.txt*    Unconditional forced file saving for Vim
+
+Author:  Benjamin Mundt <bmundt6@gmail.com>
+License: MIT
+
+==============================================================================
+CONTENTS                                                  *forcewrite-contents*
+
+    1. Introduction .............................. |forcewrite-introduction|
+    2. Commands .................................. |forcewrite-commands|
+    3. Configuration ............................. |forcewrite-configuration|
+    4. Key Mappings .............................. |forcewrite-mappings|
+
+==============================================================================
+1. INTRODUCTION                                       *forcewrite-introduction*
+
+In Vim, when a file is modified externally (by another editor, build tool,
+version control system, or timestamp update), standard commands like `:w`
+and `:w!` trigger a warning prompt:
+
+    WARNING: The file has been changed since reading it!!!
+    Do you really want to write to it (y/n)?
+
+*vim-forcewrite* provides commands that write the buffer directly to disk using
+Vim's internal `writefile()` function. This bypasses the prompt entirely while
+correctly updating buffer modified state, handling line formats (`unix`,
+`dos`, `mac`), character encodings, byte order marks (BOM), and triggering
+standard write autocommands (`BufWritePre` / `BufWritePost`).
+
+==============================================================================
+2. COMMANDS                                               *forcewrite-commands*
+
+:ForceWrite[!] [path]                                             *:ForceWrite*
+:[range]ForceWrite[!] [path]
+    Saves the buffer (or specified [range]) to disk, completely bypassing
+    Vim's external change warnings.
+    - If [path] is omitted, saves to the current file.
+    - If [path] is provided, saves to that target (creating any missing parent
+      directories automatically).
+    - If [!] is added, suppresses `BufWritePre`/`BufWritePost` autocommands.
+
+:FW[!] [path]                                                           *:FW*
+:[range]FW[!] [path]
+    Short alias for |:ForceWrite|.
+
+:W[!] [path]                                                             *:W*
+:[range]W[!] [path]
+    Optional convenient uppercase alias for |:ForceWrite| (defined when
+    `g:forcewrite_define_w_command` is enabled).
+
+==============================================================================
+3. CONFIGURATION                                     *forcewrite-configuration*
+
+g:forcewrite_define_w_command               *g:forcewrite_define_w_command*
+    Set to 0 to prevent vim-forcewrite from defining the `:W` command alias: >
+        let g:forcewrite_define_w_command = 0
+<   Default: 1 (defines `:W` if not already defined).
+
+==============================================================================
+4. KEY MAPPINGS                                           *forcewrite-mappings*
+
+You can map `:ForceWrite` to your favorite key combination: >
+    nnoremap <silent> <leader>w :ForceWrite<CR>
+    nnoremap <silent> <leader>W :ForceWrite!<CR>
+<
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
